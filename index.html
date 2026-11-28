@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>unlock the pics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1> Tap to unlock pictures</h1>
+    <p class="sub">tap or get no pictures</p>
+
+    <section class="gallery locked" id="gallery">
+      <!-- src = tiny low-res preview (shown blurred). data-full = real image, only loaded AFTER payment. Replace with your own files. -->
+      <div class="frame"><img alt="Photo 1" src="/ZZ Others/Image/1.png" style="filter: grayscale(12) !important;" data-full="/ZZ Others/Image/1.png" ></div>
+      <div class="frame"><img alt="Photo 2" src="/ZZ Others/Image/2.png" style="filter: grayscale(12) !important;" data-full="/ZZ Others/Image/2.png"></div>
+      <div class="frame"><img alt="Photo 3" src="/ZZ Others/Image/3.png" style="filter: grayscale(12) !important;" data-full="/ZZ Others/Image/3.png"></div>
+      <div class="frame"><img alt="Photo 4" src="/ZZ Others/Image/4-.png" style="filter: grayscale(12) !important;" data-full="/ZZ Others/Image/4-.png"></div>
+
+      <button class="lock" id="lockBtn" aria-label="Unlock images">🔒</button>
+    </section>
+  </main>
+
+  <!-- Payment popup -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+      <button class="close" id="closeBtn" aria-label="Close">×</button>
+      <h2 id="payTitle">unlock all 4 pics</h2>
+      <p class="price">$5.00</p>
+
+      <form id="payForm" novalidate>
+        <label>Name on card
+          <input type="text" id="name" placeholder="Your name" autocomplete="cc-name" required>
+        </label>
+        <label>Card number
+          <input type="text" id="card" placeholder="1234 5678 9012 3456" inputmode="numeric" maxlength="19" autocomplete="cc-number" required>
+        </label>
+        <div class="row">
+          <label>Expiry
+            <input type="text" id="exp" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp" required>
+          </label>
+          <label>CVC
+            <input type="text" id="cvc" placeholder="123" inputmode="numeric" maxlength="4" autocomplete="cc-csc" required>
+          </label>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit" class="pay" id="payBtn">Pay $5.00</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
